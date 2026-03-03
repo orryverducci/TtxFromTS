@@ -38,7 +38,10 @@ namespace TtxFromTS.DVB
             // If we have an elementary stream packet, add the packet and decode the PES if it is complete
             if (_elementaryStreamPacket != null)
             {
-                _elementaryStreamPacket.Add(packet);
+                if (packet.Payload != null)
+                {
+                    _elementaryStreamPacket.Add(packet);    
+                }
                 if (_elementaryStreamPacket.HasAllBytes())
                 {
                     _elementaryStreamPacket.Decode();
